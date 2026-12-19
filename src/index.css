@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --cad-canvas: #1d1f23;
+  --cad-surface: #26292e;
+  --cad-elevated: #2e3239;
+  --cad-border: #3c4049;
+  --cad-border-subtle: #31353d;
+  --cad-text: #e6e8ec;
+  --cad-muted: #9aa1ad;
+  --cad-gold: #e5b93c;
+  --cad-gold-hover: #f0ca55;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--cad-canvas);
+  color: var(--cad-text);
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision CAD scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1b1d21;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d424b;
+  border: 2px solid #1b1d21;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525864;
+}
+
+/* Subtle engineering drafting grid for diagram viewports */
+.cad-grid-bg {
+  background-color: #191b1f;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pcb-mask-bg {
+  background-color: #173d2c;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(45, 138, 92, 0.18), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px, 16px 16px;
+}
+
+.light-gui-bg {
+  background-color: #eef0f3;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
